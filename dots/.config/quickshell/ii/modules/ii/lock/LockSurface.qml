@@ -255,23 +255,32 @@ MouseArea {
             active: true
             visible: active
 
-            sourceComponent: Row {
-                spacing: 8
+            // Click to switch layout, so a password can still be typed
+            sourceComponent: MouseArea {
+                implicitWidth: layoutRow.implicitWidth
+                cursorShape: Qt.PointingHandCursor
+                onClicked: Quickshell.execDetached(["hyprctl", "switchxkblayout", "all", "next"])
 
-                MaterialSymbol {
-                    id: keyboardIcon
+                Row {
+                    id: layoutRow
                     anchors.verticalCenter: parent.verticalCenter
-                    fill: 1
-                    text: "keyboard_alt"
-                    iconSize: Appearance.font.pixelSize.huge
-                    color: Appearance.colors.colOnSurfaceVariant
-                }
-                Loader {
-                    anchors.verticalCenter: parent.verticalCenter
-                    sourceComponent: StyledText {
-                        text: HyprlandXkb.currentLayoutCode
+                    spacing: 8
+
+                    MaterialSymbol {
+                        id: keyboardIcon
+                        anchors.verticalCenter: parent.verticalCenter
+                        fill: 1
+                        text: "keyboard_alt"
+                        iconSize: Appearance.font.pixelSize.huge
                         color: Appearance.colors.colOnSurfaceVariant
-                        animateChange: true
+                    }
+                    Loader {
+                        anchors.verticalCenter: parent.verticalCenter
+                        sourceComponent: StyledText {
+                            text: HyprlandXkb.currentLayoutCode
+                            color: Appearance.colors.colOnSurfaceVariant
+                            animateChange: true
+                        }
                     }
                 }
             }
